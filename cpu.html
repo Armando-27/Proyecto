@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Builder Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <header class="header" id="main-header">
+            <h1>Construye tu PC ideal</h1>
+            <p>Los mejores componentes al mejor precio</p>
+        </header>
+
+        <nav class="filters">
+            <button class="filter-btn active" onclick="showSection('all')">Todos</button>
+            <button class="filter-btn" onclick="showSection('gpus')">GPUs</button>
+            <button class="filter-btn" id="btn-cpu" onclick="showSection('cpus')">CPUs</button>
+            <button class="filter-btn" onclick="showSection('ram')">RAM</button>
+            <button class="filter-btn">Almacenamiento</button>
+            <button class="filter-btn">Fuentes</button>
+        </nav>
+
+        <section id="view-all" class="product-grid">
+            <article class="card">
+                <div class="card-img-container">
+                    <span class="badge badge-warning">¡Solo 5!</span>
+                    <div class="emoji-icon">🎮</div>
+                </div>
+                <div class="card-content">
+                    <span class="brand">NVIDIA</span>
+                    <h3>RTX 4090 Gaming OC</h3>
+                    <span class="specs">24GB GDDR6X</span>
+                    <div class="price-row">
+                        <span class="price">$1899.99</span>
+                        <button class="btn-add">+ Añadir</button>
+                    </div>
+                </div>
+            </article>
+            </section>
+
+        <section id="view-cpus" class="product-grid" style="display: none;">
+            <div class="section-title">
+                <button class="btn-back" onclick="showSection('all')">← Volver al inicio</button>
+                <h2>Procesadores de Alto Rendimiento</h2>
+            </div>
+
+            <article class="card">
+                <div class="card-img-container">
+                    <span class="badge badge-success">En stock</span>
+                    <div class="emoji-icon">⚡</div>
+                </div>
+                <div class="card-content">
+                    <span class="brand">INTEL</span>
+                    <h3>Core i9-14900K</h3>
+                    <span class="specs">24 Cores / 6.0 GHz</span>
+                    <div class="price-row">
+                        <span class="price">$589.00</span>
+                        <button class="btn-add">+ Añadir</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-img-container">
+                    <span class="badge badge-warning">¡Solo 3!</span>
+                    <div class="emoji-icon">🚀</div>
+                </div>
+                <div class="card-content">
+                    <span class="brand">AMD</span>
+                    <h3>Ryzen 7 7800X3D</h3>
+                    <span class="specs">8 Cores / L3 3D V-Cache</span>
+                    <div class="price-row">
+                        <span class="price">$449.00</span>
+                        <button class="btn-add">+ Añadir</button>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+    </main>
+
+    <script>
+        function showSection(section) {
+            const allView = document.getElementById('view-all');
+            const cpuView = document.getElementById('view-cpus');
+            const mainHeader = document.getElementById('main-header');
+
+            if (section === 'cpus') {
+                allView.style.display = 'none';
+                mainHeader.style.display = 'none'; // Ocultamos el título grande
+                cpuView.style.display = 'grid';    // Mostramos las CPUs
+            } else if (section === 'all') {
+                cpuView.style.display = 'none';
+                allView.style.display = 'grid';
+                mainHeader.style.display = 'block';
+            }
+        }
+    </script>
+    
+</body>
+</html>

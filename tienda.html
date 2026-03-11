@@ -3,81 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Construye tu PC ideal</title>
-    <link rel="stylesheet" href="tienda.css">
+    <title>Construye tu PC ideal con Vue</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 </head>
 <body>
 
-    <main class="container">
-        <header class="header">
-            <h1>Construye tu PC ideal</h1>
-            <p>Los mejores componentes al mejor precio</p>
-        </header>
+    <div id="app">
+        <main class="container">
+            <header class="header">
+                <h1>Construye tu PC ideal</h1>
+                <p>Los mejores componentes al mejor precio</p>
+            </header>
 
-        <nav class="filters">
-            <button class="filter-btn active">Todos</button>
-            <button class="filter-btn">GPUs</button>
-            <button class="filter-btn">CPUs</button>
-            <button class="filter-btn">RAM</button>
-            <button class="filter-btn">Almacenamiento</button>
-            <button class="filter-btn">Fuentes</button>
-        </nav>
+            <nav class="filters">
+                <button 
+                    v-for="tab in tabs" 
+                    :key="tab.id"
+                    :class="['filter-btn', { active: activeTab === tab.id }]"
+                    @click="activeTab = tab.id"
+                >
+                    {{ tab.name }}
+                </button>
+            </nav>
 
-        <section class="product-grid">
-            
-            <article class="card">
-                <div class="card-img-container">
-                    <span class="badge badge-warning">¡Solo 5!</span>
-                    <div class="emoji-icon">🎮</div>
-                </div>
-                <div class="card-content">
-                    <span class="brand">NVIDIA</span>
-                    <h3>RTX 4090 Gaming OC</h3>
-                    <span class="specs">24GB GDDR6X</span>
-                    
-                    <div class="price-row">
-                        <span class="price">$1899.99</span>
-                        <button class="btn-add">+ Añadir</button>
+            <section class="product-grid">
+                <article class="card" v-for="product in filteredProducts" :key="product.id">
+                    <div class="card-img-container">
+                        <span v-if="product.badgeText" :class="['badge', product.badgeClass]">
+                            {{ product.badgeText }}
+                        </span>
+                        <div class="emoji-icon">{{ product.icon }}</div>
                     </div>
-                </div>
-            </article>
-
-            <article class="card">
-                <div class="card-img-container">
-                    <span class="badge badge-success">En stock</span>
-                    <div class="emoji-icon">🖥️</div>
-                </div>
-                <div class="card-content">
-                    <span class="brand">NVIDIA</span>
-                    <h3>RTX 4080 Super</h3>
-                    <span class="specs">16GB GDDR6X</span>
-                    
-                    <div class="price-row">
-                        <span class="price">$1199.99</span>
-                        <button class="btn-add">+ Añadir</button>
+                    <div class="card-content">
+                        <span class="brand">{{ product.brand }}</span>
+                        <h3>{{ product.name }}</h3>
+                        <span class="specs">{{ product.specs }}</span>
+                        
+                        <div class="price-row">
+                            <span class="price">${{ product.price }}</span>
+                            <button class="btn-add">+ Añadir</button>
+                        </div>
                     </div>
-                </div>
-            </article>
+                </article>
+            </section>
+        </main>
+    </div>
 
-            <article class="card">
-                <div class="card-img-container">
-                    <span class="badge badge-warning">¡Solo 8!</span>
-                    <div class="emoji-icon">🔥</div>
-                </div>
-                <div class="card-content">
-                    <span class="brand">AMD</span>
-                    <h3>RX 7900 XTX</h3>
-                    <span class="specs">24GB GDDR6</span>
-                    
-                    <div class="price-row">
-                        <span class="price">$999.99</span>
-                        <button class="btn-add">+ Añadir</button>
-                    </div>
-                </div>
-            </article>
+    <script>
+        const { createApp } = Vue;
 
-        </section>
-    </main>
-
+        createApp({
+            data() {
+                return {
+                    // Pestaña activa por defecto
+                    activeTab: 'todos',
+                    // Botones del menú
+                    tabs: [
+                        { id: 'todos', name: 'Todos' },
+                        { id: 'gpus', name: 'GPUs' },
+                        { id: 'cpus', name: 'CPUs' },
+                        { id: 'ram', name: 'RAM' }
+                    ],
+                   // base de datos provicional
+                    products: [
+                        { id: 1, category: 'gpus', brand: 'NVIDIA', name: 'RTX 4090 Gaming OC', specs: '24GB GDDR6X', price: '1899.99', badgeText: '¡Solo 5!', badgeClass: 'badge-warning', icon: '🎮' },
+                        { id: 2, category: 'gpus', brand: 'NVIDIA', name: 'RTX 4080 Super', specs: '16GB GDDR6X', price: '1199.99', badgeText: 'En stock', badgeClass: 'badge-success', icon: '🖥️' },
+                        { id: 3, category: 'gpus', brand: 'AMD', name: 'RX 7900 XTX', specs: '24GB GDDR6', price: '999.99', badgeText: '¡Solo 8!', badgeClass: 'badge-warning', icon: '🔥' },
+                        { id: 4, category: 'cpus', brand: 'INTEL', name: 'Core i9-14900K', specs: '24 Cores / 6.0 GHz', price: '589.00', badgeText: 'En stock', badgeClass: 'badge-success', icon: '⚡' },
+                        { id: 5, category: 'cpus', brand: 'AMD', name: 'Ryzen 7 7800X3D', specs: '8 Cores / L3 3D V-Cache', price: '449.00', badgeText: '¡Solo 3!', badgeClass: 'badge-warning', icon: '🚀' },
+                        { id: 6, category: 'ram', brand: 'CORSAIR', name: 'Vengeance RGB DDR5', specs: '32GB (2x16GB) 6000MHz', price: '119.99', badgeText: 'En stock', badgeClass: 'badge-success', icon: '🧠' },
+                        { id: 7, category: 'ram', brand: 'G.SKILL', name: 'Trident Z5 Neo', specs: '64GB (2x32GB) 6400MHz', price: '229.99', badgeText: '¡Solo 2!', badgeClass: 'badge-warning', icon: '✨' }
+                    ]
+                }
+            },
+            computed: {
+                //  calcular automáticamente qué productos mostrar
+                filteredProducts() {
+                    if (this.activeTab === 'todos') {
+                        return this.products; // Muestra todos
+                    }
+                    // Filtra por la categoría que coincida con la pestaña activa
+                    return this.products.filter(p => p.category === this.activeTab);
+                }
+            }
+        }).mount('#app')
+    </script>
 </body>
 </html>
