@@ -1,0 +1,342 @@
+/* ── Variables de Diseño (Tema Dark) ── */
+:root {
+  --bg: #0f172a;           /* Fondo principal */
+  --surface: #1e293b;      /* Fondo de tarjetas y panel */
+  --surface-light: #334155;
+  --primary: #818cf8;      /* Indigo neón */
+  --accent: #22d3ee;       /* Cyan para detalles */
+  --text: #f8fafc;         /* Texto principal */
+  --text-dim: #94a3b8;     /* Texto secundario */
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --radius: 16px;
+  --font: 'Inter', system-ui, sans-serif;
+}
+
+* { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* ── Encabezado (Efecto Glassmorphism) ── */
+.shop-header {
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.shop-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: linear-gradient(to right, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -1px;
+}
+
+.shop-subtitle { 
+  font-size: 0.75rem; 
+  color: var(--text-dim); 
+  text-transform: uppercase; 
+}
+
+/* ── Botón del Carrito en Header ── */
+.cart-btn {
+  background: var(--surface-light);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 100px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  display: flex;
+  gap: 10px;
+  transition: all 0.2s;
+}
+
+.cart-btn:hover { 
+  background: var(--primary); 
+  transform: translateY(-2px); 
+}
+
+/* ── Navegación de Categorías ── */
+.tabs { 
+  display: flex; 
+  justify-content: center; 
+  gap: 12px; 
+  padding: 2rem 0; 
+}
+
+.tab {
+  background: transparent;
+  border: 1px solid var(--surface-light);
+  color: var(--text-dim);
+  padding: 8px 20px;
+  border-radius: 100px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.tab.active { 
+  background: var(--primary); 
+  color: white; 
+  border-color: var(--primary); 
+}
+
+/* ── Cuadrícula de Componentes ── */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  padding: 0 5% 5% 5%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.product-card {
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+  position: relative;
+}
+
+.product-card:hover { 
+  transform: translateY(-8px); 
+  box-shadow: var(--shadow); 
+}
+
+.product-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+
+.product-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+
+.badge-ok { background: rgba(74, 222, 128, 0.1); color: var(--success); }
+.badge-warn { background: rgba(251, 191, 36, 0.1); color: var(--warning); }
+
+.product-brand { font-size: 0.75rem; color: var(--primary); font-weight: 700; }
+.product-name { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
+.product-specs { font-size: 0.85rem; color: var(--text-dim); margin-bottom: 20px; flex-grow: 1; }
+.product-price { font-size: 1.5rem; font-weight: 800; margin-bottom: 16px; }
+
+.add-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: var(--surface-light);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.add-btn:hover { background: var(--primary); }
+.add-btn.agregado { background: var(--success); }
+
+/* ── MÓDULO DEL CARRITO (SIDEBAR) ── */
+.panel {
+  position: fixed;
+  top: 0;
+  right: -450px;
+  width: 420px;
+  max-width: 100%;
+  height: 100vh;
+  background: var(--surface);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+  transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel.open { right: 0; }
+
+.panel-header {
+  padding: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.panel-title { font-size: 1.25rem; font-weight: 700; }
+.close-btn { background: none; border: none; color: white; cursor: pointer; font-size: 1.5rem; }
+
+/* Lista de artículos */
+.cart-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.cart-item-info { flex: 1; }
+.cart-item-name { font-weight: 600; font-size: 0.95rem; }
+.cart-item-price { color: var(--primary); font-weight: 700; }
+
+.remove-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+/* Footer y Formulario (Corrección de Orden) */
+.cart-footer {
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.8);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.checkout-form {
+  display: flex;
+  flex-direction: column; /* Alineación vertical forzada */
+  gap: 12px;
+}
+
+.ai-label {
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.ai-box {
+  background: rgba(129, 140, 248, 0.1);
+  border: 1px solid rgba(129, 140, 248, 0.2);
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+
+.inp {
+  width: 100%;
+  background: var(--surface-light);
+  border: 1px solid transparent;
+  padding: 12px;
+  border-radius: 8px;
+  color: white;
+  font-family: inherit;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+}
+
+.pay-btn {
+  background: var(--primary);
+  color: white;
+  width: 100%;
+  padding: 14px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.pay-btn:disabled { background: #475569; cursor: not-allowed; }
+
+/* ── Pantalla de Éxito ── */
+#pantalla-exito {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 40px;
+  text-align: center;
+}
+
+.icono-exito {
+  font-size: 4rem;
+  color: var(--success);
+  margin-bottom: 20px;
+  background: rgba(74, 222, 128, 0.1);
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.titulo-exito { font-size: 1.5rem; font-weight: 800; margin-bottom: 10px; }
+.numero-orden { 
+  font-family: monospace; 
+  background: var(--surface-light); 
+  padding: 4px 12px; 
+  border-radius: 6px; 
+  color: var(--accent);
+}
+
+/* ── Capa de Fondo (Overlay) ── */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+  z-index: 150;
+}
+.overlay.show { opacity: 1; visibility: visible; }

@@ -1,0 +1,23 @@
+# Dependencias de Node (Carpeta pesada que no se sube)
+node_modules/
+package-lock.json
+
+# Archivos de entorno y seguridad
+.env
+
+# Archivos de configuración de VS Code
+.vscode/
+*.code-workspace
+
+# Archivos temporales de Windows y Sistema
+Thumbs.db
+.DS_Store
+
+# Logs de error de Node
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Carpeta de compilación (si llegas a usar una)
+dist/
+build/
