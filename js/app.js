@@ -1,12 +1,12 @@
 /* ── Datos ── */
 const productos = [
-  { id: 1, categoria: "gpus", marca: "NVIDIA",  nombre: "RTX 4090 Gaming OC",  especificaciones: "24GB GDDR6X",          precio: 1899.99, etiqueta: "Solo 5",   claseEtiqueta: "badge-warn", icono: "🎮" },
-  { id: 2, categoria: "gpus", marca: "NVIDIA",  nombre: "RTX 4080 Super",       especificaciones: "16GB GDDR6X",          precio: 1199.99, etiqueta: "En stock", claseEtiqueta: "badge-ok",   icono: "🖥️" },
-  { id: 3, categoria: "gpus", marca: "AMD",     nombre: "RX 7900 XTX",          especificaciones: "24GB GDDR6",           precio: 999.99,  etiqueta: "Solo 8",   claseEtiqueta: "badge-warn", icono: "🔥" },
-  { id: 4, categoria: "cpus", marca: "INTEL",   nombre: "Core i9-14900K",       especificaciones: "24 Cores / 6.0GHz",    precio: 589.00,  etiqueta: "En stock", claseEtiqueta: "badge-ok",   icono: "⚡" },
-  { id: 5, categoria: "cpus", marca: "AMD",     nombre: "Ryzen 7 7800X3D",      especificaciones: "8 Cores / 3D V-Cache", precio: 449.00,  etiqueta: "Solo 3",   claseEtiqueta: "badge-warn", icono: "🚀" },
-  { id: 6, categoria: "ram",  marca: "CORSAIR", nombre: "Vengeance RGB DDR5",   especificaciones: "32GB 6000MHz",         precio: 119.99,  etiqueta: "En stock", claseEtiqueta: "badge-ok",   icono: "🧠" },
-  { id: 7, categoria: "ram",  marca: "G.SKILL", nombre: "Trident Z5 Neo",       especificaciones: "64GB 6400MHz",         precio: 229.99,  etiqueta: "Solo 2",   claseEtiqueta: "badge-warn", icono: "✨" },
+  { id: 1, categoria: "gpus", marca: "NVIDIA", nombre: "RTX 4090 Gaming OC", especificaciones: "24GB GDDR6X", precio: 1899.99, etiqueta: "Solo 5", claseEtiqueta: "badge-warn", icono: "🎮" },
+  { id: 2, categoria: "gpus", marca: "NVIDIA", nombre: "RTX 4080 Super", especificaciones: "16GB GDDR6X", precio: 1199.99, etiqueta: "En stock", claseEtiqueta: "badge-ok", icono: "🖥️" },
+  { id: 3, categoria: "gpus", marca: "AMD", nombre: "RX 7900 XTX", especificaciones: "24GB GDDR6", precio: 999.99, etiqueta: "Solo 8", claseEtiqueta: "badge-warn", icono: "🔥" },
+  { id: 4, categoria: "cpus", marca: "INTEL", nombre: "Core i9-14900K", especificaciones: "24 Cores / 6.0GHz", precio: 589.00, etiqueta: "En stock", claseEtiqueta: "badge-ok", icono: "⚡" },
+  { id: 5, categoria: "cpus", marca: "AMD", nombre: "Ryzen 7 7800X3D", especificaciones: "8 Cores / 3D V-Cache", precio: 449.00, etiqueta: "Solo 3", claseEtiqueta: "badge-warn", icono: "🚀" },
+  { id: 6, categoria: "ram", marca: "CORSAIR", nombre: "Vengeance RGB DDR5", especificaciones: "32GB 6000MHz", precio: 119.99, etiqueta: "En stock", claseEtiqueta: "badge-ok", icono: "🧠" },
+  { id: 7, categoria: "ram", marca: "G.SKILL", nombre: "Trident Z5 Neo", especificaciones: "64GB 6400MHz", precio: 229.99, etiqueta: "Solo 2", claseEtiqueta: "badge-warn", icono: "✨" },
 ];
 
 const pestanas = [
@@ -111,26 +111,34 @@ function formatearTarjeta(input) {
   input.value = valor.replace(/(.{4})/g, "$1 ").trim();
 }
 
-/* ── Checkout con API de Anthropic (vía servidor Node.js) ── */
+/* ── Checkout ── */
 async function procesarPedido() {
   const nombre  = document.getElementById("inp-nombre").value.trim();
   const correo  = document.getElementById("inp-correo").value.trim();
   const tarjeta = document.getElementById("inp-tarjeta").value.replace(/\s/g, "");
   const cvv     = document.getElementById("inp-cvv").value.trim();
+  const cajaIA  = document.getElementById("caja-ia");
+  const boton   = document.getElementById("boton-pagar");
 
-  if (!nombre || !correo || tarjeta.length < 16 || cvv.length < 3) {
-    document.getElementById("caja-ia").textContent = "Por favor completa todos los campos antes de continuar.";
+  const regexCorreo = /^[a-zA-Z0-9._%+-]+@(gmail|outlook|hotmail|yahoo)\.(com|net|es|org|mx)$/i;
+
+  if (!regexCorreo.test(correo)) {
+    cajaIA.textContent = "Solo se aceptan correos de Gmail, Outlook, Hotmail o Yahoo.";
     return;
   }
 
-  const boton = document.getElementById("boton-pagar");
-  boton.disabled = true;
-  boton.textContent = "Procesando...";
-  document.getElementById("caja-ia").textContent = "Verificando pedido con IA...";
-
-  const total = carrito.reduce((suma, p) => suma + p.precio, 0);
+  if (!nombre || tarjeta.length < 16 || cvv.length < 3) {
+    cajaIA.textContent = "Por favor, revisa que tus datos de pago estén completos.";
+    return;
+  }
 
   try {
+    boton.disabled = true;
+    boton.textContent = "Procesando...";
+    cajaIA.textContent = "Verificando pedido con IA...";
+
+    const total = carrito.reduce((suma, p) => suma + p.precio, 0);
+
     const respuesta = await fetch("/checkout", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -150,7 +158,7 @@ async function procesarPedido() {
     document.getElementById("numero-orden").textContent = numeroOrden;
 
   } catch (error) {
-    document.getElementById("caja-ia").textContent = "Error al conectar con la API. Intenta de nuevo.";
+    cajaIA.textContent = "Error al conectar con la API. Intenta de nuevo.";
     boton.disabled = false;
     boton.textContent = "Procesar pedido";
   }

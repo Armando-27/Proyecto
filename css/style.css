@@ -340,3 +340,48 @@ body {
   z-index: 150;
 }
 .overlay.show { opacity: 1; visibility: visible; }
+
+/* Contenedor para alinear los botones en el header */
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Tu estilo del botón con un ajuste de transparencia inicial */
+.btn-logout {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background-color: rgba(239, 68, 68, 0.15); /* Rojo sutil para no distraer */
+    color: #ef4444; 
+    text-decoration: none;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    cursor: pointer;
+}
+
+/* Efecto al pasar el mouse (Aquí se pone rojo vibrante) */
+.btn-logout:hover {
+    background-color: #ef4444; 
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(239, 68, 68, 0.3);
+}
+
+.btn-logout:active {
+    transform: translateY(0);
+}
+
+/* Asegúrate de que el header use Flexbox para separar los lados */
+.shop-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: #0f172a; 
+}
