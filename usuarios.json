@@ -8,5 +8,10 @@
     "nombre": "ringo",
     "correo": "ringosa@outlook.com",
     "contrasena": "$2b$10$asvOn5gRng9vU.TCynGm5elJevIlenTV2WI3sjKGypeq77hRYiaSG"
+  },
+  {
+    "nombre": "armando",
+    "correo": "armando@outlook.com",
+    "contrasena": "$2b$10$44e98fSSU./oYPTzsEuPR.7uks7WMMRRGH9IxpRG757pnjz5rIthG"
   }
 ]

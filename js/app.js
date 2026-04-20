@@ -11,9 +11,9 @@ const productos = [
 
 const pestanas = [
   { id: "todos", nombre: "Todos" },
-  { id: "gpus",  nombre: "GPUs"  },
-  { id: "cpus",  nombre: "CPUs"  },
-  { id: "ram",   nombre: "RAM"   },
+  { id: "gpus", nombre: "GPUs" },
+  { id: "cpus", nombre: "CPUs" },
+  { id: "ram", nombre: "RAM" },
 ];
 
 let pestanaActiva = "todos";
@@ -113,12 +113,12 @@ function formatearTarjeta(input) {
 
 /* ── Checkout ── */
 async function procesarPedido() {
-  const nombre  = document.getElementById("inp-nombre").value.trim();
-  const correo  = document.getElementById("inp-correo").value.trim();
+  const nombre = document.getElementById("inp-nombre").value.trim();
+  const correo = document.getElementById("inp-correo").value.trim();
   const tarjeta = document.getElementById("inp-tarjeta").value.replace(/\s/g, "");
-  const cvv     = document.getElementById("inp-cvv").value.trim();
-  const cajaIA  = document.getElementById("caja-ia");
-  const boton   = document.getElementById("boton-pagar");
+  const cvv = document.getElementById("inp-cvv").value.trim();
+  const cajaIA = document.getElementById("caja-ia");
+  const boton = document.getElementById("boton-pagar");
 
   const regexCorreo = /^[a-zA-Z0-9._%+-]+@(gmail|outlook|hotmail|yahoo)\.(com|net|es|org|mx)$/i;
 
@@ -164,6 +164,13 @@ async function procesarPedido() {
   }
 }
 
+async function cerrarSesion() {
+  try {
+    window.location.href = '/logout';
+  } catch (error) {
+    console.error('Error al intentar cerrar sesión:', error);
+  }
+}
 /* ── Reiniciar ── */
 function reiniciarTienda() {
   carrito = [];
